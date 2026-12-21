@@ -6,3 +6,12 @@ __pycache__/
 .pytest_cache/
 reports/
 *.sqlite*
+.env
+*.env
+*.log
+.claude/
+.idea/
+.vscode/
+.DS_Store
+*.xlsx
+*.parquet
