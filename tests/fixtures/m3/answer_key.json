@@ -1,0 +1,14 @@
+[
+ {"key_company": "Alpha Messdienst GmbH", "fields": {
+   "company_name": {"value": "Alpha Messdienst GmbH", "status": "found", "source_url": "https://alpha-mess.de/impressum", "quote": "Alpha Messdienst GmbH", "as_of": "2026"},
+   "hq_postcode": {"value": "01067", "status": "found", "source_url": "https://alpha-mess.de/impressum"},
+   "founding_year": {"value": "1999", "status": "found"},
+   "managed_residential_units": {"value": "12.000", "status": "found"},
+   "uvi": {"value": "Yes", "status": "found"},
+   "customer_portal": {"value": "No", "status": "no"},
+   "device_manufacturers": {"value": "Techem; Qundis", "status": "found"},
+   "business_email": {"value": "info@alpha-mess.de", "status": "found"},
+   "mobile_app": {"value": "", "status": "unknown"}},
+  "notes": "", "researched_at": "2026-12-21"},
+ {"key_company": "Nowhere AG", "fields": {"company_name": {"value": "Nowhere AG", "status": "found"}}}
+]

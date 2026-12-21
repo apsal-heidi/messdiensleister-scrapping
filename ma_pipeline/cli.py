@@ -7,7 +7,38 @@ import sys
 
 from . import core, db as dbm, fields as F
 
-NOT_BUILT = ('discover', 'dedup', 'eligibility', 'crawl', 'extract', 'gaps', 'validate', 'writeback', 'qa')
+import importlib
+
+# command -> module that provides cli_<command>(db, args) and add_args_<command>(parser)
+# command -> (module, function suffix)
+STEP_MODULES = {
+    'discover': ('discover', 'discover'), 'find-websites': ('search', 'find_websites'),
+    'dedup': ('dedup', 'dedup'), 'eligibility': ('eligibility', 'eligibility'),
+    'pick': ('sample', 'sample_pick'),
+    'crawl': ('extract', 'crawl'), 'extract': ('extract', 'extract'), 'gaps': ('gaps', 'gaps'),
+    'directories': ('directories', 'directories'),
+    'validate': ('validate', 'validate'), 'writeback': ('writeback', 'writeback'), 'qa': ('qa', 'qa'),
+}
+
+
+def load_step(cmd, module):
+    """Return (add_args, cli_fn) from ma_pipeline.<module>, or None if not built yet."""
+    try:
+        mod = importlib.import_module(f'.{module}', __package__)
+    except ModuleNotFoundError as e:          # only "module not written yet"; real import bugs surface
+        if e.name != f'{__package__}.{module}':
+            raise
+        return None
+    fn = getattr(mod, f'cli_{cmd}', None)
+    if fn is None:
+        return None
+    return getattr(mod, f'add_args_{cmd}', None), fn
+
+
+def step_runner(fn):
+    def run(args) -> int:
+        return fn(dbm.connect(args.db), args) or 0
+    return run
 
 
 def cmd_init_db(args) -> int:
@@ -70,8 +101,16 @@ def main(argv=None) -> int:
     s = sub.add_parser('sample', help='pilot cohorts')
     s.add_argument('action', nargs='?', default='list', choices=['list'])
     s.set_defaults(fn=cmd_sample)
-    for name in NOT_BUILT:
-        sub.add_parser(name, help='not built yet').set_defaults(fn=not_built(name))
+    for name, (module, suffix) in STEP_MODULES.items():
+        step = load_step(suffix, module)
+        if step is None:
+            sub.add_parser(name, help='not built yet').set_defaults(fn=not_built(name))
+            continue
+        add_args, fn = step
+        s = sub.add_parser(name, help=f'{module}.cli_{suffix}')
+        if add_args:
+            add_args(s)
+        s.set_defaults(fn=step_runner(fn))
     args = p.parse_args(argv)
     try:
         return args.fn(args)
