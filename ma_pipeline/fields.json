@@ -1,0 +1,1481 @@
+[
+ {
+  "name": "target_id",
+  "column": "A",
+  "group": "Identity",
+  "raw_type": "ID",
+  "type": "ID",
+  "allowed": [],
+  "stage": "System",
+  "definition": "Stable ID assigned to each legal entity."
+ },
+ {
+  "name": "company_name",
+  "column": "B",
+  "group": "Identity",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Full legal company name exactly as stated in the Impressum or official register."
+ },
+ {
+  "name": "website_url",
+  "column": "C",
+  "group": "Identity",
+  "raw_type": "URL",
+  "type": "URL",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Canonical company website URL; preserve protocol."
+ },
+ {
+  "name": "acquisition_score",
+  "column": "D",
+  "group": "Identity",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "Weighted score from 0 to 100. Only calculated when all seven ratings are available."
+ },
+ {
+  "name": "priority_tier",
+  "column": "E",
+  "group": "Identity",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "A: 80–100; B: 60–<80; C: 40–<60; D: <40. Blank until scored."
+ },
+ {
+  "name": "core_data_coverage",
+  "column": "F",
+  "group": "Identity",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "Share of public core fields containing a known value. Unknown and blank do not count."
+ },
+ {
+  "name": "pipeline_status",
+  "column": "G",
+  "group": "Identity",
+  "raw_type": "Status: Not contacted / Contacted / Meeting scheduled / In discussion / NDA / Due diligence / Offer / Closed / Not a fit",
+  "type": "enum",
+  "allowed": [
+   "Not contacted",
+   "Contacted",
+   "Meeting scheduled",
+   "In discussion",
+   "NDA",
+   "Due diligence",
+   "Offer",
+   "Closed",
+   "Not a fit"
+  ],
+  "stage": "Internal",
+  "definition": "Current outreach and deal stage. Never infer acquisition interest."
+ },
+ {
+  "name": "provider_category",
+  "column": "H",
+  "group": "Identity",
+  "raw_type": "Category: Independent metering provider / Group-owned metering provider / Billing-only provider / Installation-only provider / Hardware-only vendor / Other / review",
+  "type": "enum",
+  "allowed": [
+   "Independent metering provider",
+   "Group-owned metering provider",
+   "Billing-only provider",
+   "Installation-only provider",
+   "Hardware-only vendor",
+   "Other",
+   "review"
+  ],
+  "stage": "Public core",
+  "definition": "Classify based on actual service offer, not just a keyword match."
+ },
+ {
+  "name": "legal_form",
+  "column": "I",
+  "group": "Identity",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Legal form, e.g. GmbH, KG or sole proprietorship."
+ },
+ {
+  "name": "registered_company_name",
+  "column": "J",
+  "group": "Identity",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Registry entity name if different from marketed name."
+ },
+ {
+  "name": "register_number",
+  "column": "K",
+  "group": "Identity",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "HRB/HRA and registration number; retain prefix."
+ },
+ {
+  "name": "register_court",
+  "column": "L",
+  "group": "Identity",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Register court or authority."
+ },
+ {
+  "name": "founding_year",
+  "column": "M",
+  "group": "Identity",
+  "raw_type": "Year",
+  "type": "Year",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Founding year; distinguish from legal registration or predecessor date."
+ },
+ {
+  "name": "founding_date",
+  "column": "N",
+  "group": "Identity",
+  "raw_type": "Date",
+  "type": "Date",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Exact founding date when explicitly available."
+ },
+ {
+  "name": "active_company",
+  "column": "O",
+  "group": "Identity",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Verified active status; do not assume from a working website alone."
+ },
+ {
+  "name": "managing_director",
+  "column": "P",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Name(s) as published in the legal notice or register."
+ },
+ {
+  "name": "contact_person",
+  "column": "Q",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Named business contact; include job title if relevant."
+ },
+ {
+  "name": "contact_role",
+  "column": "R",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Role of named contact."
+ },
+ {
+  "name": "business_email",
+  "column": "S",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Publicly listed professional email; prefer company or role address."
+ },
+ {
+  "name": "business_phone",
+  "column": "T",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Public business telephone including country code; store as text."
+ },
+ {
+  "name": "company_linkedin_url",
+  "column": "U",
+  "group": "Contact & ownership",
+  "raw_type": "URL",
+  "type": "URL",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Official company profile, if available."
+ },
+ {
+  "name": "management_profile_url",
+  "column": "V",
+  "group": "Contact & ownership",
+  "raw_type": "URL",
+  "type": "URL",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Public professional profile for the company contact, if available."
+ },
+ {
+  "name": "shareholders",
+  "column": "W",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Publicly documented legal owners, not speculative ownership."
+ },
+ {
+  "name": "parent_company",
+  "column": "X",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Parent or group affiliation when documented."
+ },
+ {
+  "name": "owner_managed",
+  "column": "Y",
+  "group": "Contact & ownership",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Founder or owner operates the company; only if evidenced."
+ },
+ {
+  "name": "family_business",
+  "column": "Z",
+  "group": "Contact & ownership",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Explicitly documented family business."
+ },
+ {
+  "name": "succession_signal",
+  "column": "AA",
+  "group": "Contact & ownership",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "Documented succession or sale signal; no inference from age or personal information."
+ },
+ {
+  "name": "hq_street",
+  "column": "AB",
+  "group": "Geography",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Business headquarters street and number."
+ },
+ {
+  "name": "hq_postcode",
+  "column": "AC",
+  "group": "Geography",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Five-digit German postal code, stored as text to preserve leading zero."
+ },
+ {
+  "name": "hq_city",
+  "column": "AD",
+  "group": "Geography",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Headquarters city, not a proxy for service coverage."
+ },
+ {
+  "name": "federal_state",
+  "column": "AE",
+  "group": "Geography",
+  "raw_type": "State: Baden-Württemberg / Bavaria / Berlin / Brandenburg / Bremen / Hamburg / Hesse / Lower Saxony / Mecklenburg-Vorpommern / North Rhine-Westphalia / Rhineland-Palatinate / Saarland / Saxony / Saxony-Anhalt / Schleswig-Holstein / Thuringia",
+  "type": "enum",
+  "allowed": [
+   "Baden-Württemberg",
+   "Bavaria",
+   "Berlin",
+   "Brandenburg",
+   "Bremen",
+   "Hamburg",
+   "Hesse",
+   "Lower Saxony",
+   "Mecklenburg-Vorpommern",
+   "North Rhine-Westphalia",
+   "Rhineland-Palatinate",
+   "Saarland",
+   "Saxony",
+   "Saxony-Anhalt",
+   "Schleswig-Holstein",
+   "Thuringia"
+  ],
+  "stage": "Public core",
+  "definition": "Headquarters German federal state."
+ },
+ {
+  "name": "branch_locations",
+  "column": "AF",
+  "group": "Geography",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Semicolon-separated branch offices, including location and postcode where known."
+ },
+ {
+  "name": "service_area",
+  "column": "AG",
+  "group": "Geography",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Explicit service regions or cities; distinguish from headquarters."
+ },
+ {
+  "name": "service_postcode_regions",
+  "column": "AH",
+  "group": "Geography",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Explicit covered PLZ codes, ranges or prefixes; do not invent boundaries."
+ },
+ {
+  "name": "coverage_scope",
+  "column": "AI",
+  "group": "Geography",
+  "raw_type": "Scope: Regional / Multi-regional / Nationwide / Unknown",
+  "type": "enum",
+  "allowed": [
+   "Regional",
+   "Multi-regional",
+   "Nationwide",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Regional, multi-regional, nationwide, or unknown."
+ },
+ {
+  "name": "managed_residential_units",
+  "column": "AJ",
+  "group": "Scale & clients",
+  "raw_type": "Integer",
+  "type": "Integer",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Residential units served (not meters or buildings). Numeric count only if disclosed or supported."
+ },
+ {
+  "name": "units_as_of_year",
+  "column": "AK",
+  "group": "Scale & clients",
+  "raw_type": "Year",
+  "type": "Year",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Year of the residential-unit count."
+ },
+ {
+  "name": "units_evidence_status",
+  "column": "AL",
+  "group": "Scale & clients",
+  "raw_type": "Confidence: Verified / Estimate / Unknown",
+  "type": "enum",
+  "allowed": [
+   "Verified",
+   "Estimate",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Verified, estimate, or unknown. Estimate requires documented derivation in Evidence."
+ },
+ {
+  "name": "managed_properties",
+  "column": "AM",
+  "group": "Scale & clients",
+  "raw_type": "Integer",
+  "type": "Integer",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Buildings or properties served; separate from dwelling units."
+ },
+ {
+  "name": "managed_devices",
+  "column": "AN",
+  "group": "Scale & clients",
+  "raw_type": "Integer",
+  "type": "Integer",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Number of installed, managed or read meters/devices. Explain definition in Evidence."
+ },
+ {
+  "name": "customers_count",
+  "column": "AO",
+  "group": "Scale & clients",
+  "raw_type": "Integer",
+  "type": "Integer",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Number of contractual customers, separate from tenants and units."
+ },
+ {
+  "name": "employee_count",
+  "column": "AP",
+  "group": "Scale & clients",
+  "raw_type": "Integer",
+  "type": "Integer",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Published headcount or documented estimate with definition."
+ },
+ {
+  "name": "employee_count_year",
+  "column": "AQ",
+  "group": "Scale & clients",
+  "raw_type": "Year",
+  "type": "Year",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Reporting year for employee count."
+ },
+ {
+  "name": "customer_segments",
+  "column": "AR",
+  "group": "Scale & clients",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Semicolon-separated segments: property managers, WEGs, housing companies, private landlords, commercial."
+ },
+ {
+  "name": "reference_customers",
+  "column": "AS",
+  "group": "Scale & clients",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Publicly stated customer references only."
+ },
+ {
+  "name": "deumess_member",
+  "column": "AT",
+  "group": "Scale & clients",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public core",
+  "definition": "Membership explicitly supported by the association directory or company source."
+ },
+ {
+  "name": "other_memberships",
+  "column": "AU",
+  "group": "Scale & clients",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Other industry associations, e.g. VDIV or regional associations if evidenced."
+ },
+ {
+  "name": "heating_cost_billing",
+  "column": "AV",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public core",
+  "definition": "Preparation of heating and hot-water cost statements."
+ },
+ {
+  "name": "operating_cost_billing",
+  "column": "AW",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Preparation of operating or service-charge statements (Betriebskostenabrechnung)."
+ },
+ {
+  "name": "consumption_reading",
+  "column": "AX",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public core",
+  "definition": "Meter reading or consumption data acquisition as a service."
+ },
+ {
+  "name": "device_rental",
+  "column": "AY",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Meter or device rental/leasing offered."
+ },
+ {
+  "name": "device_sales",
+  "column": "AZ",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Sale of metering hardware offered."
+ },
+ {
+  "name": "installation_service",
+  "column": "BA",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Installation offered; does not establish in-house staffing."
+ },
+ {
+  "name": "uvi",
+  "column": "BB",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public core",
+  "definition": "Under-year consumption information (unterjährige Verbrauchsinformation, UVI) offered."
+ },
+ {
+  "name": "smoke_detector_service",
+  "column": "BC",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Smoke detector installation, maintenance or inspection service."
+ },
+ {
+  "name": "legionella_testing",
+  "column": "BD",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Legionella or drinking-water testing offered."
+ },
+ {
+  "name": "electricity_metering",
+  "column": "BE",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Electricity metering services; describe scope in evidence."
+ },
+ {
+  "name": "commercial_metering",
+  "column": "BF",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Metering for commercial properties."
+ },
+ {
+  "name": "heat_pump_metering",
+  "column": "BG",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Heat-pump-specific metering concepts or billing."
+ },
+ {
+  "name": "white_label_services",
+  "column": "BH",
+  "group": "Services",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "White-label or outsourced services for other providers."
+ },
+ {
+  "name": "device_manufacturers",
+  "column": "BI",
+  "group": "Hardware & operations",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Semicolon-separated explicitly confirmed brands, e.g. Engelmann, QUNDIS, Diehl, Kamstrup, ZENNER."
+ },
+ {
+  "name": "gateway_manufacturers",
+  "column": "BJ",
+  "group": "Hardware & operations",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Confirmed manufacturer and model(s), semicolon-separated."
+ },
+ {
+  "name": "own_hardware_brand",
+  "column": "BK",
+  "group": "Hardware & operations",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Own-branded hardware, if documented; distinguish white-label."
+ },
+ {
+  "name": "radio_protocols",
+  "column": "BL",
+  "group": "Hardware & operations",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Explicit protocols: wM-Bus, OMS, LoRaWAN, proprietary, etc."
+ },
+ {
+  "name": "oms_compatible",
+  "column": "BM",
+  "group": "Hardware & operations",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "OMS compatibility confirmed for devices or portfolio; cite exact scope."
+ },
+ {
+  "name": "remote_readable_share",
+  "column": "BN",
+  "group": "Hardware & operations",
+  "raw_type": "Percent",
+  "type": "Percent",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Share of installed devices that are remotely readable; 0–1 numeric decimal."
+ },
+ {
+  "name": "stationary_readout_share",
+  "column": "BO",
+  "group": "Hardware & operations",
+  "raw_type": "Percent",
+  "type": "Percent",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Share of devices actually read via fixed infrastructure; 0–1 decimal."
+ },
+ {
+  "name": "walk_drive_by",
+  "column": "BP",
+  "group": "Hardware & operations",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Walk-by or drive-by reading method offered or used."
+ },
+ {
+  "name": "aes_key_access",
+  "column": "BQ",
+  "group": "Hardware & operations",
+  "raw_type": "Access: Full / Partial / None / Unknown",
+  "type": "enum",
+  "allowed": [
+   "Full",
+   "Partial",
+   "None",
+   "Unknown"
+  ],
+  "stage": "Due diligence",
+  "definition": "Availability of keys for a legitimate migration; never collect actual keys here."
+ },
+ {
+  "name": "device_ownership",
+  "column": "BR",
+  "group": "Hardware & operations",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Provider, customer or third-party ownership, including mixed portfolio."
+ },
+ {
+  "name": "average_device_age_years",
+  "column": "BS",
+  "group": "Hardware & operations",
+  "raw_type": "Number",
+  "type": "Number",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Average installed device age in years; document device population."
+ },
+ {
+  "name": "in_house_installation",
+  "column": "BT",
+  "group": "Hardware & operations",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public core",
+  "definition": "Explicit evidence of own installation team, not merely installation services."
+ },
+ {
+  "name": "external_installation_partners",
+  "column": "BU",
+  "group": "Hardware & operations",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "External installation partners explicitly mentioned."
+ },
+ {
+  "name": "installation_staff_count",
+  "column": "BV",
+  "group": "Hardware & operations",
+  "raw_type": "Integer",
+  "type": "Integer",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Number of installers or installation FTE; document basis in evidence."
+ },
+ {
+  "name": "billing_software",
+  "column": "BW",
+  "group": "Software & digital",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Named billing software/vendor, or verified proprietary system."
+ },
+ {
+  "name": "proprietary_software",
+  "column": "BX",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Own developed software, not simply own-branded portal."
+ },
+ {
+  "name": "customer_portal",
+  "column": "BY",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public core",
+  "definition": "Portal for landlords or property managers (Kundenportal)."
+ },
+ {
+  "name": "tenant_portal",
+  "column": "BZ",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Portal specifically available to tenants."
+ },
+ {
+  "name": "uvi_portal",
+  "column": "CA",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Digital access to UVI specifically; distinguish from UVI service."
+ },
+ {
+  "name": "mobile_app",
+  "column": "CB",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Publicly documented branded mobile app."
+ },
+ {
+  "name": "api_available",
+  "column": "CC",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "API availability explicitly stated; portal alone is not evidence."
+ },
+ {
+  "name": "arge_bved_exchange",
+  "column": "CD",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Documented ARGE/BVED exchange support or interface."
+ },
+ {
+  "name": "aareon_integration",
+  "column": "CE",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Explicitly documented Aareon integration or partnership."
+ },
+ {
+  "name": "casavi_integration",
+  "column": "CF",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Explicitly documented casavi integration or partnership."
+ },
+ {
+  "name": "impower_integration",
+  "column": "CG",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Explicitly documented Impower integration or partnership."
+ },
+ {
+  "name": "other_software_partners",
+  "column": "CH",
+  "group": "Software & digital",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Confirmed external partners, software products and nature of relationship."
+ },
+ {
+  "name": "digital_order_processing",
+  "column": "CI",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Digital ordering/installation workflow explicitly available."
+ },
+ {
+  "name": "automated_billing",
+  "column": "CJ",
+  "group": "Software & digital",
+  "raw_type": "Yes/No: Yes / No / Unknown",
+  "type": "YesNo",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Public optional",
+  "definition": "Documented automated billing, not assumed from software usage."
+ },
+ {
+  "name": "data_export_formats",
+  "column": "CK",
+  "group": "Software & digital",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Known CSV, XML, API or other export formats."
+ },
+ {
+  "name": "digital_maturity_rating",
+  "column": "CL",
+  "group": "Software & digital",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "Human-reviewed 0–5 digital maturity (0 low; 5 high); leave blank without evidence."
+ },
+ {
+  "name": "financial_reporting_year",
+  "column": "CM",
+  "group": "Financial & contracts",
+  "raw_type": "Year",
+  "type": "Year",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Fiscal year for revenue/EBITDA; annual period must be comparable."
+ },
+ {
+  "name": "annual_revenue_eur",
+  "column": "CN",
+  "group": "Financial & contracts",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Annual revenue in EUR, only from explicit reporting or verified disclosure."
+ },
+ {
+  "name": "arr_eur",
+  "column": "CO",
+  "group": "Financial & contracts",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Annual recurring revenue, excluding one-off installation or product sales."
+ },
+ {
+  "name": "ebitda_eur",
+  "column": "CP",
+  "group": "Financial & contracts",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Reported EBITDA for the indicated financial year."
+ },
+ {
+  "name": "ebitda_margin",
+  "column": "CQ",
+  "group": "Financial & contracts",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "EBITDA divided by annual revenue if both numeric and revenue positive."
+ },
+ {
+  "name": "recurring_revenue_share",
+  "column": "CR",
+  "group": "Financial & contracts",
+  "raw_type": "Percent",
+  "type": "Percent",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Recurring revenue as share of total revenue; decimal 0–1."
+ },
+ {
+  "name": "revenue_growth_yoy",
+  "column": "CS",
+  "group": "Financial & contracts",
+  "raw_type": "Percent",
+  "type": "Percent",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Year-on-year revenue growth; may be negative."
+ },
+ {
+  "name": "annual_revenue_per_unit",
+  "column": "CT",
+  "group": "Financial & contracts",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "Annual revenue / residential units, only if reporting and unit years match. Portfolio ratio, not pure residential tariff."
+ },
+ {
+  "name": "ebitda_per_unit",
+  "column": "CU",
+  "group": "Financial & contracts",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "EBITDA / residential units, only if reporting and unit years match."
+ },
+ {
+  "name": "units_per_employee",
+  "column": "CV",
+  "group": "Financial & contracts",
+  "raw_type": "Formula",
+  "type": "Formula",
+  "allowed": [],
+  "stage": "Calculated",
+  "definition": "Residential units / employee count, only if reporting years match."
+ },
+ {
+  "name": "annual_customer_churn",
+  "column": "CW",
+  "group": "Financial & contracts",
+  "raw_type": "Percent",
+  "type": "Percent",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Annual contract/customer churn; record definition in Evidence."
+ },
+ {
+  "name": "avg_contract_term_years",
+  "column": "CX",
+  "group": "Financial & contracts",
+  "raw_type": "Number",
+  "type": "Number",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Average total contractual term in years."
+ },
+ {
+  "name": "avg_remaining_term_years",
+  "column": "CY",
+  "group": "Financial & contracts",
+  "raw_type": "Number",
+  "type": "Number",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Average remaining contract term in years."
+ },
+ {
+  "name": "top_customer_revenue_share",
+  "column": "CZ",
+  "group": "Financial & contracts",
+  "raw_type": "Percent",
+  "type": "Percent",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Largest customer share of annual revenue; decimal 0–1."
+ },
+ {
+  "name": "annual_capex_eur",
+  "column": "DA",
+  "group": "Financial & contracts",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Annual capital expenditure; note year and device refresh needs."
+ },
+ {
+  "name": "net_debt_eur",
+  "column": "DB",
+  "group": "Financial & contracts",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Net debt as of documented date."
+ },
+ {
+  "name": "lease_commitments_eur",
+  "column": "DC",
+  "group": "Financial & contracts",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Outstanding lease and rental commitments."
+ },
+ {
+  "name": "acquisition_interest",
+  "column": "DD",
+  "group": "M&A pipeline",
+  "raw_type": "Interest: Yes / No / Unknown",
+  "type": "enum",
+  "allowed": [
+   "Yes",
+   "No",
+   "Unknown"
+  ],
+  "stage": "Due diligence",
+  "definition": "Interest based on direct discussion or documented mandate; never infer."
+ },
+ {
+  "name": "transaction_type",
+  "column": "DE",
+  "group": "M&A pipeline",
+  "raw_type": "Transaction: Company / Portfolio / Either / Unknown",
+  "type": "enum",
+  "allowed": [
+   "Company",
+   "Portfolio",
+   "Either",
+   "Unknown"
+  ],
+  "stage": "Internal",
+  "definition": "Portfolio, company, either, or unknown."
+ },
+ {
+  "name": "asking_price_eur",
+  "column": "DF",
+  "group": "M&A pipeline",
+  "raw_type": "Currency",
+  "type": "Currency",
+  "allowed": [],
+  "stage": "Due diligence",
+  "definition": "Documented asking price, distinguish enterprise vs equity value in Evidence."
+ },
+ {
+  "name": "internal_owner",
+  "column": "DG",
+  "group": "M&A pipeline",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Internal",
+  "definition": "Heidi team member responsible for the relationship."
+ },
+ {
+  "name": "last_contact_date",
+  "column": "DH",
+  "group": "M&A pipeline",
+  "raw_type": "Date",
+  "type": "Date",
+  "allowed": [],
+  "stage": "Internal",
+  "definition": "Date of latest direct outreach or response."
+ },
+ {
+  "name": "next_action",
+  "column": "DI",
+  "group": "M&A pipeline",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Internal",
+  "definition": "Next agreed action; concise."
+ },
+ {
+  "name": "follow_up_date",
+  "column": "DJ",
+  "group": "M&A pipeline",
+  "raw_type": "Date",
+  "type": "Date",
+  "allowed": [],
+  "stage": "Internal",
+  "definition": "Next scheduled follow-up."
+ },
+ {
+  "name": "review_notes",
+  "column": "DK",
+  "group": "M&A pipeline",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Internal",
+  "definition": "Risks, context or human reviewer comments."
+ },
+ {
+  "name": "impressum_url",
+  "column": "DL",
+  "group": "Research provenance",
+  "raw_type": "URL",
+  "type": "URL",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Exact legal-notice URL, not a generic homepage."
+ },
+ {
+  "name": "primary_source_url",
+  "column": "DM",
+  "group": "Research provenance",
+  "raw_type": "URL",
+  "type": "URL",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Primary source substantiating provider eligibility."
+ },
+ {
+  "name": "membership_source_url",
+  "column": "DN",
+  "group": "Research provenance",
+  "raw_type": "URL",
+  "type": "URL",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Exact source substantiating DEUMESS membership."
+ },
+ {
+  "name": "research_date",
+  "column": "DO",
+  "group": "Research provenance",
+  "raw_type": "Date",
+  "type": "Date",
+  "allowed": [],
+  "stage": "Public core",
+  "definition": "Date on which the sources were checked."
+ },
+ {
+  "name": "research_status",
+  "column": "DP",
+  "group": "Research provenance",
+  "raw_type": "Research status: Not started / Researched / Needs review / Excluded",
+  "type": "enum",
+  "allowed": [
+   "Not started",
+   "Researched",
+   "Needs review",
+   "Excluded"
+  ],
+  "stage": "Internal",
+  "definition": "Not started, researched, needs review, or excluded."
+ },
+ {
+  "name": "research_notes",
+  "column": "DQ",
+  "group": "Research provenance",
+  "raw_type": "Text",
+  "type": "Text",
+  "allowed": [],
+  "stage": "Public optional",
+  "definition": "Conflicting facts, missing data or scope; link field-level sources in Evidence."
+ },
+ {
+  "name": "rating_portfolio",
+  "column": "DR",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for portfolio size and quality."
+ },
+ {
+  "name": "rating_succession",
+  "column": "DS",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for willingness and documented succession opportunity."
+ },
+ {
+  "name": "rating_financials",
+  "column": "DT",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for profitability and recurring earnings quality."
+ },
+ {
+  "name": "rating_technology",
+  "column": "DU",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for verified migration feasibility."
+ },
+ {
+  "name": "rating_operations",
+  "column": "DV",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for operational synergies."
+ },
+ {
+  "name": "rating_geography",
+  "column": "DW",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for strategic regional fit."
+ },
+ {
+  "name": "rating_contracts",
+  "column": "DX",
+  "group": "Acquisition ratings",
+  "raw_type": "Rating",
+  "type": "Rating",
+  "allowed": [],
+  "stage": "Review",
+  "definition": "0–5 reviewer score for contract/customer quality and transfer feasibility."
+ }
+]
