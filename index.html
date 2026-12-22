@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Metering-provider research — progress</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="row">
+    <h1>Metering-provider research <span class="muted">— progress (local)</span></h1>
+    <span id="state" class="pill">Loading…</span>
+  </div>
+  <p id="message" class="muted"></p>
+  <dl class="meta" id="meta"></dl>
+  <div id="banner" role="status" aria-live="polite"></div>
+</header>
+<main id="main">
+  <section aria-labelledby="h-kpi"><h2 id="h-kpi" class="sr">Key numbers</h2><div class="kpis" id="kpis"></div></section>
+  <section class="card" aria-labelledby="h-leads"><h2 id="h-leads">Eligible leads</h2><div id="leadbar"></div></section>
+  <div class="grid">
+    <section class="card" aria-labelledby="h-pre"><h2 id="h-pre">Pre-phase</h2><div id="pre"></div></section>
+    <section class="card" aria-labelledby="h-steps"><h2 id="h-steps">Per-lead steps</h2><div id="steps"></div></section>
+    <section class="card" aria-labelledby="h-tl1"><h2 id="h-tl1">Cumulative leads done</h2><div id="tl-done" class="chart"></div></section>
+    <section class="card" aria-labelledby="h-tl2"><h2 id="h-tl2">Cumulative cost (USD)</h2><div id="tl-cost" class="chart"></div></section>
+    <section class="card" aria-labelledby="h-cs"><h2 id="h-cs">Cost by step</h2><div id="cost-step"></div></section>
+    <section class="card" aria-labelledby="h-cm"><h2 id="h-cm">Cost by model</h2><div id="cost-model"></div></section>
+    <section class="card" aria-labelledby="h-fill"><h2 id="h-fill">Fill by field group <span class="muted">(done leads)</span></h2><div id="fill"></div></section>
+    <section class="card" aria-labelledby="h-ba"><h2 id="h-ba">Bundesagentur lane and resources</h2><dl class="pairs" id="ba"></dl></section>
+  </div>
+  <section class="card" aria-labelledby="h-st"><h2 id="h-st">By federal state</h2><div class="scroll"><table id="states"></table></div></section>
+  <section class="card" aria-labelledby="h-err"><h2 id="h-err">Recent errors</h2><div class="scroll"><table id="errors"></table></div></section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
