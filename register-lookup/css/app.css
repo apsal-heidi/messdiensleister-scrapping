@@ -73,8 +73,9 @@
 .upload { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: center; margin-bottom: .9rem; }
 .upload .hint { flex: 1 1 14rem; margin: 0; }
 .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
-.card-actions .next { flex: 1 1 12rem; max-width: 16rem; margin-left: auto; }
-@media (max-width: 479px) { .card-actions .next { max-width: none; } .card-actions button { flex: 1 1 100%; } .card-actions .next { order: -1; } }
+.next-row { display: flex; justify-content: flex-end; margin: 0 0 .5rem; }
+.next-row .next { flex: 0 1 16rem; }
+@media (max-width: 479px) { .next-row .next, .card-actions button { flex: 1 1 100%; } }
 .card-empty { text-align: center; padding: 1.5rem .5rem; }
 
 /* ---- progress: a slim strip, a side panel on wide screens ---- */

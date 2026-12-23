@@ -63,11 +63,12 @@ export function createCard(actions) {
     h("div", { class: "open-doc" }, code, h("div", {}, openText, hint)),
     h("div", { class: "portal-row" }, portal,
       h("a", { class: "btn", href: "guide.html", target: "register-guide" }, icon("book"), "How to download")),
+    h("div", { class: "next-row" }, next),
     h("fieldset", { class: "labels" }, h("legend", {}, "What did you get?"), toggles),
     upload,
     problem,
     h("div", { class: "field" }, h("label", { htmlFor: "note" }, "Note (optional)"), note),
-    h("div", { class: "card-actions" }, undo, next));
+    h("div", { class: "card-actions" }, undo));
 
   const emptyText = h("div", {});
   const emptyUndo = h("button", { type: "button", onclick: () => actions.undo() }, icon("undo"), "Undo last label");
