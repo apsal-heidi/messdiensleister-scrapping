@@ -132,3 +132,8 @@ div.row:hover { background: transparent; }
 .start summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font-weight: 600; color: var(--link); }
 .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
 .start button.link { border: 0; background: transparent; color: var(--link); text-decoration: underline; font-weight: 400; justify-self: center; }
+
+/* the bar with the upload folder stays in view */
+.topbar .folder:not([hidden]) { background: #ffb224; color: #1b1300; }
+@media (min-width: 640px) { .topbar { position: sticky; top: 0; z-index: 10; } html { scroll-padding-top: 7.5rem; } }
+@media (max-width: 899px) { .topbar .keys { display: none; } }

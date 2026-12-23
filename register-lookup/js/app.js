@@ -100,8 +100,10 @@ function buildApp(store, session) {
 
   app.youText = h("span", {});
   app.youButton = h("button", { type: "button", onclick: openMenu }, icon("person"), app.youText);
+  app.folder = h("a", { class: "btn folder", target: "_blank", rel: "noopener noreferrer", hidden: true }, icon("upload"), h("span", {}, "Upload folder"));
   $("topnav").replaceChildren(
     h("a", { class: "btn", href: "guide.html", target: "register-guide" }, icon("book"), h("span", {}, "Guide")),
+    app.folder,
     session.mode === "github" ? navButton("link", "Invite", () => inviteDialog(inviteLink(app.session))) : "",
     Object.assign(navButton("download", "Export CSV", exportCsv), { className: "export" }),
     app.youButton,
@@ -147,6 +149,9 @@ function render(snap = app?.store.snapshot()) {
   else if (openFirms.length < 10 && !counts.free) message = "No free firms left. Finish the ones on your list.";
 
   const lead = byId.get(app.currentId) ?? null;
+  app.folder.hidden = !state.uploadUrl;
+  if (state.uploadUrl) app.folder.href = state.uploadUrl;
+  else app.folder.removeAttribute("href");
   app.card.update({
     lead,
     total: leads.length,
