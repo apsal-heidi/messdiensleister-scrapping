@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Download guide · Register lookup</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/guide.css">
+<script type="module" src="js/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="28" height="28">Register lookup</a>
+<nav class="topnav" aria-label="Pages"><a class="btn" href="index.html">Back to the list</a></nav>
+</div></header>
+<main id="main" class="guide" tabindex="-1">
+<div class="intro">
+<h2>How to download files from handelsregister.de</h2>
+<p>About five minutes for your first firm. Keep this page open beside the portal. The example firm “Muster Messdienst GmbH” is invented.</p>
+<p><button type="button" class="print-btn" id="print" hidden>Print this guide</button></p>
+</div>
+<nav class="steps" aria-label="Steps"><details id="steps"><summary>Steps</summary><ul><li><a href="#step-0"><b>0</b>Check the address</a></li><li><a href="#step-1"><b>1</b>Advanced search</a></li><li><a href="#step-2"><b>2</b>Fill in three fields</a></li><li><a href="#step-3"><b>3</b>Search</a></li><li><a href="#step-4"><b>4</b>Open the result</a></li><li><a href="#step-5"><b>5</b>Shareholder list</a></li><li><a href="#step-6"><b>6</b>Download</a></li><li><a href="#step-7"><b>7</b>Balance sheet</a></li><li><a href="#step-8"><b>8</b>Find the files</a></li><li><a href="#step-9"><b>9</b>Upload to Drive</a></li><li><a href="#step-10"><b>10</b>Tick the label</a></li><li><a href="#trouble"><b>?</b>If something goes wrong</a></li><li><a href="#rules"><b>!</b>Rules of the portal</a></li></ul></details></nav>
+<div class="content">
+<section class="panel step" id="step-0" aria-labelledby="h-0"><h3 id="h-0">Step 0: Check the address and accept the cookie bar</h3>
+<p>Make sure the address bar says exactly <strong>www.handelsregister.de</strong>. Look-alike sites charge money. The real portal is free.</p>
+<p>If a cookie bar shows at the bottom, click <span class="de">“Verstanden.”</span> (understood) <b class="mark">1</b>.</p><figure>
+<div class="mock" role="img" aria-label="Browser window showing the address www.handelsregister.de and a cookie bar at the bottom with the button Verstanden, marked 1.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="box">Gemeinsames Registerportal der Länder (welcome page)</span>
+<span class="box row"><span>Cookie notice</span><span class="row"><span class="btn-m hit">Verstanden.</span><b class="mark">1</b></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-1" aria-labelledby="h-1"><h3 id="h-1">Step 1: Click “Erweiterte Suche” in the left menu</h3>
+<p><span class="de">“Erweiterte Suche”</span> means advanced search <b class="mark">1</b>.</p><figure>
+<div class="mock" role="img" aria-label="The portal's left menu with the entry Erweiterte Suche marked 1.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="split"><span class="box menu"><span class="row">Startseite</span><span class="row">Normale Suche</span><span class="row hit picked">Erweiterte Suche<b class="mark">1</b></span><span class="row">Registerbekanntmachungen</span><span class="row">Informationen</span><span class="row">Hilfe</span></span><span class="box">Welcome text</span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-2" aria-labelledby="h-2"><h3 id="h-2">Step 2: Fill in three fields, leave the rest empty</h3>
+<p>Scroll down to the box <span class="de">“Angaben nur zur Hauptniederlassung”</span> (details of the head office only). Copy the three values from the card on the main page:</p>
+<ul><li><b class="mark">1</b> <span class="de">“Registerart”</span> (register type): choose <strong>HRB</strong> or <strong>HRA</strong>.</li>
+<li><b class="mark">2</b> <span class="de">“Registernummer”</span> (register number): paste the <strong>digits only</strong>, without HRB and without letters after the number.</li>
+<li><b class="mark">3</b> <span class="de">“Registergericht”</span> (register court): choose the court shown on the card.</li></ul><figure>
+<div class="mock" role="img" aria-label="Search form with Registerart set to HRB marked 1, Registernummer set to 12345 marked 2 and Registergericht set to Stuttgart marked 3. The other fields are empty.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="box"><span class="head">Angaben nur zur Hauptniederlassung:</span><span class="field"><span>Registerart:</span><span class="input select hit">HRB</span><b class="mark">1</b></span><span class="field"><span>Registernummer:</span><span class="input hit">12345</span><b class="mark">2</b></span><span class="field"><span>Registergericht:</span><span class="input select hit">Stuttgart</span><b class="mark">3</b></span><span class="field"><span>Rechtsform:</span><span class="input select">alle</span><span></span></span><span class="field"><span>Ort:</span><span class="input"></span><span></span></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-3" aria-labelledby="h-3"><h3 id="h-3">Step 3: Click “Suchen”</h3>
+<p><span class="de">“Suchen”</span> means search <b class="mark">1</b>. It is at the bottom of the form. <span class="de">“Löschen”</span> empties the form for the next firm.</p><figure>
+<div class="mock" role="img" aria-label="Bottom of the search form with the button Suchen marked 1 next to the button Löschen.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="box"><span class="btns"><span class="btn-m hit">Suchen</span><b class="mark">1</b><span class="btn-m">Löschen</span></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-4" aria-labelledby="h-4"><h3 id="h-4">Step 4: Check the firm, then click DK or AD</h3>
+<p>Check that the firm name and city in the result match the card. Then:</p>
+<ul><li>GmbH, UG, AG, SE: click <strong>DK</strong> <b class="mark">1</b> (documents).</li>
+<li>KG, GmbH &amp; Co. KG, e.K., OHG and similar: click <strong>AD</strong> <b class="mark">2</b> (current extract). These have no shareholder list: the extract names the owner or partners instead. Download it and tick “Downloaded shareholder file” for it.</li></ul><figure>
+<div class="mock" role="img" aria-label="One search result, Muster Messdienst GmbH in Stuttgart, HRB 12345, with the links AD, CD, HD, DK and SI. DK is marked 1 and AD is marked 2.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="box"><span>Baden-Württemberg, Amtsgericht Stuttgart, HRB 12345</span>
+<span class="row"><strong>Muster Messdienst GmbH</strong><span>Stuttgart</span></span>
+<span class="docs btns"><span class="doc hit">AD</span><b class="mark">2</b><span class="doc">CD</span><span class="doc">HD</span><span class="doc hit">DK</span><b class="mark">1</b><span class="doc">SI</span></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure><p class="tip">The five links: <strong>AD</strong> aktueller Abdruck (current extract). <strong>CD</strong> chronologischer Abdruck (all entries over time). <strong>HD</strong> historischer Abdruck (old scanned pages). <strong>DK</strong> Dokumente (filed documents). <strong>SI</strong> strukturierter Registerinhalt (the data as a computer file).</p>
+</section>
+<section class="panel step" id="step-5" aria-labelledby="h-5"><h3 id="h-5">Step 5: In the document tree, open the shareholder list</h3>
+<p>After DK you see folders. Open them in this order by clicking them:</p>
+<ol><li><b class="mark">1</b> <span class="de">“Dokumente zum Rechtsträger”</span> (documents of the company)</li>
+<li><b class="mark">2</b> <span class="de">“Dokumente zur Registernummer”</span> (documents under this number)</li>
+<li><b class="mark">3</b> <span class="de">“Liste der Gesellschafter”</span> (shareholder list)</li>
+<li><b class="mark">4</b> Click the entry with the <strong>newest date</strong>. The date shown on a folder can differ. The newest document counts.</li></ol><figure>
+<div class="mock" role="img" aria-label="Document tree. Folders Dokumente zum Rechtsträger marked 1, Dokumente zur Registernummer marked 2, Liste der Gesellschafter marked 3, and the newest list marked 4.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="box tree"><span class="row">▾ Dokumente zum Rechtsträger <b class="mark">1</b></span>
+<span class="row l1">▾ Dokumente zur Registernummer <b class="mark">2</b></span>
+<span class="l2">▸ Gesellschaftsvertrag / Satzung</span>
+<span class="l2">▸ Jahresabschluss / Bilanz</span>
+<span class="row l2">▾ Liste der Gesellschafter <b class="mark">3</b></span>
+<span class="row l3 picked hit">Liste vom 14.03.2024 <b class="mark">4</b></span>
+<span class="l3">Liste vom 02.06.2019</span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-6" aria-labelledby="h-6"><h3 id="h-6">Step 6: Choose the format and download</h3>
+<p>On the right side, pick the file format: <strong>PDF</strong> if offered <b class="mark">1</b>. Click <span class="de">“Download”</span> <b class="mark">2</b>. A new page lists your choice: click <span class="de">“Download”</span> once more <b class="mark">3</b>.</p><figure>
+<div class="mock" role="img" aria-label="Two pages side by side. First the download panel with format PDF marked 1 and the button Download marked 2. Then the next page with a second button Download marked 3.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="halves"><span class="box"><span class="head">Download</span>
+<span class="btns"><span class="radio on">pdf</span><b class="mark">1</b><span class="radio">tif</span></span>
+<span class="btns"><span class="btn-m hit">Download</span><b class="mark">2</b></span></span>
+<span class="box"><span class="head">Next page</span><span class="file">Selected document</span>
+<span class="btns"><span class="btn-m hit">Download</span><b class="mark">3</b></span></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-7" aria-labelledby="h-7"><h3 id="h-7">Step 7: Do the same for the balance sheet</h3>
+<p>If there is a folder <span class="de">“Jahresabschluss / Bilanz”</span> (annual accounts / balance sheet) <b class="mark">1</b>, open it, choose the newest one and download it as in step 6. <strong>Many firms have none</strong> here. That is normal.</p><figure>
+<div class="mock" role="img" aria-label="Document tree with the folder Jahresabschluss / Bilanz marked 1 and opened, showing the newest balance sheet.">
+<span class="bar"><span class="dots"></span><span class="addr">www.handelsregister.de</span></span>
+<span class="page">
+<span class="box tree"><span>▾ Dokumente zur Registernummer</span>
+<span class="row l1">▾ Jahresabschluss / Bilanz <b class="mark">1</b></span>
+<span class="l2 picked">Jahresabschluss zum 31.12.2023</span>
+<span class="l1">▸ Liste der Gesellschafter</span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-8" aria-labelledby="h-8"><h3 id="h-8">Step 8: Find the files in your Downloads folder</h3>
+<p>Files land in your browser’s <strong>Downloads</strong> folder. <strong>Do not rename them</strong>: the name already holds the court and register number.</p>
+<p>A file may be a pdf, a tif or a zip. All of these are fine.</p><figure>
+<div class="mock" role="img" aria-label="Your Downloads folder with two files whose names hold the court and register number.">
+<span class="bar"><span class="dots"></span><span class="addr">Downloads folder on your computer</span></span>
+<span class="page">
+<span class="box"><span class="head">Downloads</span><span class="file">Stuttgart_HRB_12345 … shareholder list.pdf</span><span class="file">Stuttgart_HRB_12345 … balance sheet.zip</span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure>
+</section>
+<section class="panel step" id="step-9" aria-labelledby="h-9"><h3 id="h-9">Step 9: Upload to the team’s Google Drive folder</h3>
+<div class="upload-slot"><a class="btn btn-primary" id="upload-link" target="_blank" rel="noopener noreferrer" hidden>Open upload folder</a>
+<p class="tip" id="upload-none">Your team’s upload folder appears here once you are connected.</p></div><p><strong>a.</strong> Click <strong>“Open upload folder”</strong> <b class="mark">1</b> and sign in with your <strong>work account</strong>.</p><figure>
+<div class="mock" role="img" aria-label="Button Open upload folder marked 1, then a sign-in box asking for your work account.">
+<span class="bar"><span class="dots"></span><span class="addr">drive.google.com</span></span>
+<span class="page">
+<span class="halves"><span class="box"><span class="row"><span class="btn-m hit">Open upload folder</span><b class="mark">1</b></span></span>
+<span class="box"><span class="head">Sign in</span><span>Work email</span><span class="input empty">name@company</span></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure><p><strong>b.</strong> Drag the files from Downloads into the folder window <b class="mark">1</b>. Or click <span class="de">“New”</span> (German <span class="de">“Neu”</span>) <b class="mark">2</b>, then <span class="de">“File upload”</span> (<span class="de">“Dateien hochladen”</span>) <b class="mark">3</b>. All files go straight into this one folder, no subfolders.</p><figure>
+<div class="mock" role="img" aria-label="The upload folder window. Files are dragged into the window, marked 1. Alternatively the button New marked 2 and the menu entry File upload marked 3.">
+<span class="bar"><span class="dots"></span><span class="addr">drive.google.com</span></span>
+<span class="page">
+<span class="split"><span class="box menu"><span class="row hit">+ New <b class="mark">2</b></span><span>New folder</span><span class="row picked hit">File upload <b class="mark">3</b></span><span>Folder upload</span></span>
+<span class="box"><span class="head">Team upload folder</span><span class="drop">Drop your files here <b class="mark">1</b></span></span></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure><p><strong>c.</strong> Wait for the <strong>“upload complete”</strong> message at the bottom right <b class="mark">1</b>. Keep the tab open until then.</p>
+<p><strong>d.</strong> Check that your files are listed in the folder <b class="mark">2</b>.</p><figure>
+<div class="mock" role="img" aria-label="The folder lists both uploaded files, marked 2, and at the bottom right a message says upload complete, marked 1.">
+<span class="bar"><span class="dots"></span><span class="addr">drive.google.com</span></span>
+<span class="page">
+<span class="box"><span class="row"><span class="head">Team upload folder</span><b class="mark">2</b></span><span class="file">Stuttgart_HRB_12345 … shareholder list.pdf</span><span class="file">Stuttgart_HRB_12345 … balance sheet.zip</span></span>
+<span class="done">✓ 2 uploads complete <b class="mark">1</b></span>
+</span></div>
+<figcaption>Simplified drawing, the real page looks slightly different.</figcaption></figure><ul><li>Same file already there: choose <span class="de">“Skip”</span> or <span class="de">“Keep existing”</span> if offered. Otherwise do not upload it twice.</li>
+<li>Zip files are fine as they are. Do not unpack them.</li>
+<li>Once uploaded, <strong>delete your local copies</strong> from Downloads (and empty the bin): they contain birth dates and home addresses.</li></ul>
+</section>
+<section class="panel step" id="step-10" aria-labelledby="h-10"><h3 id="h-10">Step 10: Back in Register lookup, tick what you got</h3>
+<p>Tick a download label <strong>only after the upload is finished</strong>.</p>
+<p>You get 10 firms. When you mark one, the next one appears. Nobody else gets the firms on your list.</p>
+<table class="table"><thead><tr><th scope="col">Label</th><th scope="col">Use it when</th></tr></thead><tbody>
+<tr><th scope="row">Downloaded shareholder file</th><td>The shareholder list is in the upload folder. For a KG, e.K. or OHG: the current extract (AD). Can be ticked together with the balance sheet.</td></tr>
+<tr><th scope="row">Downloaded balance sheet</th><td>The balance sheet is in the upload folder.</td></tr>
+<tr><th scope="row">Not found</th><td>The firm is not in the register at all.</td></tr>
+<tr><th scope="row">No files</th><td>You found the firm, but there is neither a shareholder list (or extract) nor a balance sheet.</td></tr></tbody></table>
+</section>
+<section class="panel step" id="trouble"><h3>If something goes wrong</h3><dl class="trouble"><dt>Nothing found by number</dt><dd>Search by firm name (field “Firma oder Schlagwörter”) and city (field “Niederlassung / Sitz”). Set the court to “alle” (all), empty the number, and tick no other box.</dd><dt>Several results</dt><dd>Compare name, city and number with the card. Open only the one that matches. If none does, write a note.</dd><dt>The page says your session expired</dt><dd>The portal logs you out when you are idle. Start again at step 1.</dd><dt>DK is empty</dt><dd>There are no documents online. Tick “No files”.</dd><dt>You are asked to pay</dt><dd>You are on the wrong website. Close it and go to www.handelsregister.de.</dd><dt>The firm has moved to another court</dt><dd>Search by name without a court. Use the entry that is still current, and write the new court and number in the note.</dd><dt>No permission to the upload folder</dt><dd>Check you are signed in with your work account, then ask the folder owner for access.</dd><dt>The upload is stuck</dt><dd>Keep the tab open and try again. Tick the label only once it has finished.</dd></dl></section>
+<section class="panel step" id="rules"><h3>Rules of the portal</h3><ul>
+<li>At most <strong>60 searches or firm views per hour</strong>.</li>
+<li>Single look-ups by hand only. No scripts and no browser add-ons.</li>
+<li>The files contain birth dates and home addresses. Keep them in the team’s upload folder and do not forward them.</li>
+<li>Terms of use: <a href="https://www.handelsregister.de" target="_blank" rel="noopener noreferrer">www.handelsregister.de</a>, menu “Informationen”.</li></ul></section>
+</div>
+</main>
+</body>
+</html>
