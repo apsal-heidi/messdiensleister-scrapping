@@ -33,6 +33,8 @@ export function createCard(actions) {
 
   const code = h("span", { class: "doc-code", "aria-hidden": "true" });
   const openText = h("p");
+  const alsoCode = h("span", { class: "doc-code extra", "aria-hidden": "true" }, "+ AD");
+  const alsoText = h("p", { class: "also-ad" });
   const hint = h("p", { class: "hint" });
 
   const portal = h("a", { class: "btn btn-primary", href: PORTAL, target: "_blank", rel: "noopener noreferrer",
@@ -60,7 +62,7 @@ export function createCard(actions) {
     meta,
     h("div", { class: "card-top" }, h("div", {}, name, addr), nameCopy),
     plate,
-    h("div", { class: "open-doc" }, code, h("div", {}, openText, hint)),
+    h("div", { class: "open-doc" }, h("div", { class: "codes" }, code, alsoCode), h("div", {}, openText, alsoText, hint)),
     h("div", { class: "portal-row" }, portal,
       h("a", { class: "btn", href: "guide.html", target: "register-guide" }, icon("book"), "How to download")),
     h("div", { class: "next-row" }, next),
@@ -104,6 +106,8 @@ export function createCard(actions) {
     const open = lead.open === "AD" ? "AD" : "DK";
     code.textContent = open;
     openText.textContent = OPEN_TEXT[open];
+    alsoCode.hidden = alsoText.hidden = !lead.also_ad;
+    alsoText.textContent = lead.also_ad ? `Also download AD (current extract). We still need: ${lead.also_ad}.` : "";
     hint.textContent = lead.hint || "";
     hint.hidden = !lead.hint;
 

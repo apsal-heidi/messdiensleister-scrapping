@@ -49,7 +49,7 @@ export function cleanLeads(raw) {
     out.push({
       id: l.id, also: Array.isArray(l.also) ? l.also.filter(isLeadId) : [], name: l.name, street: text(l.street),
       postcode: text(l.postcode), city: text(l.city), legal_form: text(l.legal_form), register,
-      court: text(l.court) || null, open: l.open === "DK" ? "DK" : "AD", hint: text(l.hint),
+      court: text(l.court) || null, open: l.open === "DK" ? "DK" : "AD", hint: text(l.hint), also_ad: text(l.also_ad),
       rank: Number.isFinite(l.rank) ? l.rank : out.length + 1,
     });
   }

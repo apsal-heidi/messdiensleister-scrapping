@@ -1,6 +1,8 @@
 import { LABELS } from "../model.js";
 import { h, icon, registerText } from "./dom.js";
 
+const nameCell = (lead) => h("span", { class: "name" }, lead.name,
+  lead.also_ad ? h("span", { class: "ad-mark", title: "Also download AD" }, "+ AD") : "");
 const shortLabel = (id) => LABELS.find((l) => l.id === id)?.short || id;
 
 // Keeps one <li> per firm, so only a firm that is really new gets the highlight.
@@ -20,7 +22,7 @@ function syncRows(ul, items, onPick, fresh) {
     if (button.dataset.signature !== signature) {
       button.dataset.signature = signature;
       button.replaceChildren(
-        h("span", { class: "name" }, lead.name),
+        nameCell(lead),
         h("span", { class: "sub" }, [lead.city, registerText(lead.register), lead.court ? `court ${lead.court}` : "court unknown"].filter(Boolean).join(" · ")),
         note ? h("span", { class: "sub" }, `Note: ${note}`) : "",
         labels.length ? h("span", { class: "tags" }, labels.map((id) => h("span", { class: "chip" }, icon("check"), shortLabel(id)))) : "");
@@ -77,7 +79,7 @@ export function createAllList(onPick) {
     count.textContent = `${shown.length} ${shown.length === 1 ? "firm" : "firms"} shown`;
     rows.replaceChildren(...shown.map(({ lead, kind, status, own }) => {
       const content = [
-        h("span", { class: "name" }, lead.name),
+        nameCell(lead),
         h("span", { class: "sub" }, [lead.city, registerText(lead.register)].filter(Boolean).join(" · ")),
         h("span", { class: "tags" }, h("span", { class: `chip ${kind}` }, status))];
       return h("li", {}, own

@@ -55,6 +55,10 @@
 .open-doc { display: flex; gap: .75rem; align-items: center; margin-bottom: .8rem; }
 .doc-code { font: 800 1.15rem/1 var(--mono); border: 2px solid var(--ink); border-radius: 8px; padding: .45rem .55rem; flex: none; }
 .open-doc p { margin: 0; }
+.codes { display: flex; flex-direction: column; gap: .3rem; align-items: center; flex: none; }
+.doc-code.extra { font-size: .95rem; border-style: dashed; }
+.also-ad { font-weight: 650; }
+.ad-mark { display: inline-block; margin-left: .4rem; padding: 0 .35rem; border: 1px dashed currentColor; border-radius: 5px; font: 700 .8rem/1.4 var(--mono); white-space: nowrap; }
 .portal-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
 .portal-row .btn-primary { flex: 1 1 14rem; min-height: 52px; font-size: 1.08rem; }
 

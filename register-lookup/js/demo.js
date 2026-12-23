@@ -24,7 +24,8 @@ export function demoLeads() {
       id: `DEMO-${String(i + 1).padStart(2, "0")}`, also: [], name: `${name} ${form}`, street: `Musterweg ${i + 1}`,
       postcode, city, legal_form: form, register: noNumber ? null : { type, number: String(900001 + i), suffix: "" },
       court: noCourt ? null : court, open: type === "HRB" ? "DK" : "AD",
-      hint: noNumber ? "No number known: search by name." : noCourt ? "Court unknown: search by name." : "", rank: i + 1,
+      hint: noNumber ? "No number known: search by name." : noCourt ? "Court unknown: search by name." : "",
+      also_ad: type === "HRB" && i % 5 === 1 ? "managing director, address" : "", rank: i + 1,
     };
   });
 }
